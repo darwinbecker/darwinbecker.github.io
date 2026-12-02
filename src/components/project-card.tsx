@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   IconArrowUpRight,
+  IconBook2,
   IconCode,
   IconDeviceGamepad2,
   IconFileText,
@@ -17,9 +18,12 @@ type ProjectCardProps = {
   logoWidth: number
   logoHeight: number
   logoClassName: string
-  repositoryUrl: string
-  liveUrl: string
+  repositoryUrl?: string
+  liveUrl?: string
   documentationUrl?: string
+  caseStudyUrl?: string
+  period?: string
+  projectType?: string
   technologies: string[]
   features: string[]
   development: string[]
@@ -38,6 +42,9 @@ export function ProjectCard({
   repositoryUrl,
   liveUrl,
   documentationUrl,
+  caseStudyUrl,
+  period,
+  projectType,
   technologies,
   features,
   development,
@@ -57,6 +64,11 @@ export function ProjectCard({
         />
         <h3 className='text-xl font-semibold tracking-tight'>{title}</h3>
       </div>
+      {projectType || period ? (
+        <p className='mt-3 text-xs font-medium tracking-wide text-accent'>
+          {[projectType, period].filter(Boolean).join(" · ")}
+        </p>
+      ) : null}
       <p className='mt-3 max-w-prose leading-7 text-muted'>{description}</p>
       {summary ? (
         <p className='mt-4 max-w-prose text-sm leading-7 text-muted'>
@@ -106,26 +118,39 @@ export function ProjectCard({
         </div>
       ) : null}
       <div className='mt-7 flex flex-wrap gap-x-3 gap-y-3 border-t border-border pt-5 text-sm font-medium'>
-        <Link
-          className='inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 transition-colors bg-accent text-[#131915] hover:bg-accent-hover focus-visible:outline-offset-4'
-          href={liveUrl}
-          rel='noreferrer'
-          target='_blank'
-        >
-          <IconDeviceGamepad2 aria-hidden='true' size={16} stroke={1.7} />
-          Play
-          <IconArrowUpRight aria-hidden='true' size={16} stroke={1.7} />
-        </Link>
-        <Link
-          className='inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 border text-muted transition-colors hover:text-foreground'
-          href={repositoryUrl}
-          rel='noreferrer'
-          target='_blank'
-        >
-          <IconCode aria-hidden='true' size={16} stroke={1.7} />
-           Code
-          <IconArrowUpRight aria-hidden='true' size={16} stroke={1.7} />
-        </Link>
+        {caseStudyUrl ? (
+          <Link
+            className='inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 transition-colors bg-accent text-[#131915] hover:bg-accent-hover focus-visible:outline-offset-4'
+            href={caseStudyUrl}
+          >
+            <IconBook2 aria-hidden='true' size={16} stroke={1.7} />
+            Read case study
+          </Link>
+        ) : null}
+        {liveUrl ? (
+          <Link
+            className='inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 transition-colors bg-accent text-[#131915] hover:bg-accent-hover focus-visible:outline-offset-4'
+            href={liveUrl}
+            rel='noreferrer'
+            target='_blank'
+          >
+            <IconDeviceGamepad2 aria-hidden='true' size={16} stroke={1.7} />
+            Play
+            <IconArrowUpRight aria-hidden='true' size={16} stroke={1.7} />
+          </Link>
+        ) : null}
+        {repositoryUrl ? (
+          <Link
+            className='inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 border text-muted transition-colors hover:text-foreground'
+            href={repositoryUrl}
+            rel='noreferrer'
+            target='_blank'
+          >
+            <IconCode aria-hidden='true' size={16} stroke={1.7} />
+            Code
+            <IconArrowUpRight aria-hidden='true' size={16} stroke={1.7} />
+          </Link>
+        ) : null}
         {documentationUrl ? (
           <Link
             className='inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 border text-muted transition-colors hover:text-foreground'

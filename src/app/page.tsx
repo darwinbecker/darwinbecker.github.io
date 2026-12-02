@@ -2,10 +2,11 @@ import { ButtonLink } from "@/components/button-link"
 import { Container } from "@/components/container"
 import { HeroProjectShowcase } from "@/components/hero-project-showcase"
 import { ProjectCard } from "@/components/project-card"
+import { ProjectCarousel } from "@/components/project-carousel"
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion-reveal"
 import { SectionHeading } from "@/components/section-heading"
 import { experience } from "@/data/experience"
-import { projects } from "@/data/projects"
+import { getProjectBySlug, projects } from "@/data/projects"
 import { skillCategories } from "@/data/skills"
 import {
   IconAddressBook,
@@ -15,7 +16,6 @@ import {
   IconBrandXing,
   IconBriefcase,
   IconCode,
-  IconDeviceGamepad2,
   IconUser,
 } from "@tabler/icons-react"
 
@@ -102,7 +102,10 @@ export default function HomePage() {
               </div>
             </div>
           </Reveal>
-          <HeroProjectShowcase wordle={projects[0]} blackjack={projects[1]} />
+          <HeroProjectShowcase
+            wordle={getProjectBySlug("wordle")}
+            blackjack={getProjectBySlug("blackjack")}
+          />
         </Container>
       </section>
 
@@ -196,36 +199,47 @@ export default function HomePage() {
               id='projects-title'
               eyebrow='Selected work'
               title='Projects'
-              description='Browser games, including their key features, development work and technologies.'
+              description='Independent projects and semester-long team prototypes, with their product thinking, development work and technologies.'
               icon={
-                <IconDeviceGamepad2 aria-hidden='true' size={64} stroke={1.7} />
+                <IconBriefcase aria-hidden='true' size={64} stroke={1.7} />
               }
             />
           </Reveal>
 
-          <StaggerGroup className='mt-10 grid gap-4 sm:grid-cols-2'>
-            {projects.map((project) => (
-              <StaggerItem key={project.title}>
-                <ProjectCard
-                  title={project.title}
-                  description={project.description}
-                  summary={project.summary}
-                  logo={project.logo}
-                  logoAlt={project.logoAlt}
-                  logoWidth={project.logoWidth}
-                  logoHeight={project.logoHeight}
-                  logoClassName={project.logoClassName}
-                  repositoryUrl={project.repositoryUrl}
-                  liveUrl={project.liveUrl}
-                  documentationUrl={project.documentationUrl}
-                  technologies={project.technologies}
-                  features={project.features}
-                  development={project.development}
-                  className='border-[#34383c] bg-[#202327] hover:border-accent/50'
-                />
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <ProjectCarousel>
+            <StaggerGroup
+              className='flex flex-col gap-4 pt-2 sm:flex-row sm:pb-8'
+              viewportAmount={0}
+            >
+              {projects.map((project) => (
+                <StaggerItem
+                  className='w-full shrink-0 sm:w-[46%] sm:max-w-[33rem]'
+                  key={project.title}
+                >
+                  <ProjectCard
+                    title={project.title}
+                    description={project.description}
+                    summary={project.summary}
+                    logo={project.logo}
+                    logoAlt={project.logoAlt}
+                    logoWidth={project.logoWidth}
+                    logoHeight={project.logoHeight}
+                    logoClassName={project.logoClassName}
+                    repositoryUrl={project.repositoryUrl}
+                    liveUrl={project.liveUrl}
+                    documentationUrl={project.documentationUrl}
+                    caseStudyUrl={project.caseStudyUrl}
+                    period={project.period}
+                    projectType={project.projectType}
+                    technologies={project.technologies}
+                    features={project.features}
+                    development={project.development}
+                    className='h-full border-[#34383c] bg-[#202327] hover:border-accent/50'
+                  />
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </ProjectCarousel>
         </Container>
       </section>
       <section
