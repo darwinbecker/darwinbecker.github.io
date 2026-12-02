@@ -40,7 +40,11 @@ export function Reveal({ children, className }: MotionChildrenProps) {
   )
 }
 
-export function StaggerGroup({ children, className }: MotionChildrenProps) {
+export function StaggerGroup({
+  children,
+  className,
+  viewportAmount = 0.15,
+}: MotionChildrenProps & { viewportAmount?: number }) {
   const shouldReduceMotion = useReducedMotion()
 
   return (
@@ -48,7 +52,7 @@ export function StaggerGroup({ children, className }: MotionChildrenProps) {
       className={className}
       initial={shouldReduceMotion ? false : "hidden"}
       whileInView='visible'
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: viewportAmount }}
       variants={groupVariants}
     >
       {children}
@@ -62,6 +66,7 @@ export function StaggerItem({ children, className }: MotionChildrenProps) {
   return (
     <motion.div
       className={className}
+      animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
       variants={shouldReduceMotion ? undefined : revealVariants}
       whileHover={shouldReduceMotion ? undefined : { y: -4 }}
       transition={{ type: "spring", stiffness: 280, damping: 24 }}

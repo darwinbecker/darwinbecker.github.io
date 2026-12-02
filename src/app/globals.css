@@ -69,9 +69,24 @@ body {
   }
 }
 
+@keyframes project-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-arrow {
     animation: arrow-nudge 1.4s ease-in-out infinite;
+  }
+
+  .project-scroll-arrow {
+    animation: project-arrow-nudge 2s ease-in-out infinite;
   }
 }
 
