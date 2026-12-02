@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/project-card"
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion-reveal"
 import { SectionHeading } from "@/components/section-heading"
 import { experience } from "@/data/experience"
-import { projects } from "@/data/projects"
+import { getProjectBySlug, projects } from "@/data/projects"
 import { skillCategories } from "@/data/skills"
 import {
   IconAddressBook,
@@ -15,7 +15,6 @@ import {
   IconBrandXing,
   IconBriefcase,
   IconCode,
-  IconDeviceGamepad2,
   IconUser,
 } from "@tabler/icons-react"
 
@@ -102,7 +101,10 @@ export default function HomePage() {
               </div>
             </div>
           </Reveal>
-          <HeroProjectShowcase wordle={projects[0]} blackjack={projects[1]} />
+          <HeroProjectShowcase
+            wordle={getProjectBySlug("wordle")}
+            blackjack={getProjectBySlug("blackjack")}
+          />
         </Container>
       </section>
 
@@ -196,9 +198,9 @@ export default function HomePage() {
               id='projects-title'
               eyebrow='Selected work'
               title='Projects'
-              description='Browser games, including their key features, development work and technologies.'
+              description='Independent projects and semester-long team prototypes, with their product thinking, development work and technologies.'
               icon={
-                <IconDeviceGamepad2 aria-hidden='true' size={64} stroke={1.7} />
+                <IconBriefcase aria-hidden='true' size={64} stroke={1.7} />
               }
             />
           </Reveal>
@@ -218,6 +220,9 @@ export default function HomePage() {
                   repositoryUrl={project.repositoryUrl}
                   liveUrl={project.liveUrl}
                   documentationUrl={project.documentationUrl}
+                  caseStudyUrl={project.caseStudyUrl}
+                  period={project.period}
+                  projectType={project.projectType}
                   technologies={project.technologies}
                   features={project.features}
                   development={project.development}

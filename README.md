@@ -34,7 +34,12 @@ In the repository settings, set **Pages → Build and deployment → Source** to
 ## Project structure
 
 ```text
-src/app/       App Router routes and global styles
-docs/          Project plan and design system
-.github/       GitHub Actions workflows
+src/app/          App Router routes and global styles
+src/components/   Shared portfolio and project case-study components
+src/data/         Project summaries and case-study content
+docs/             Project plan and design system
+.github/          GitHub Actions workflows
 ```
+
+The AdyBuddy and Valit case studies are available at `/projects/adybuddy/` and
+`/projects/valit/`.

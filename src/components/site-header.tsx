@@ -5,9 +5,9 @@ import { useState } from "react"
 import { Container } from "@/components/container"
 import {
   IconAddressBook,
+  IconBook2,
   IconBriefcase,
   IconCode,
-  IconDeviceGamepad2,
   IconMenu2,
   IconUser,
   IconX,
@@ -15,11 +15,11 @@ import {
 import Image from "next/image"
 
 const navigationItems = [
-  { label: "About", href: "#about", icon: IconUser },
-  { label: "Experience", href: "#experience", icon: IconBriefcase },
-  { label: "Skills", href: "#skills", icon: IconCode },
-  { label: "Projects", href: "#projects", icon: IconDeviceGamepad2 },
-  { label: "Contact", href: "#contact", icon: IconAddressBook },
+  { label: "About", href: "/#about", icon: IconUser },
+  { label: "Experience", href: "/#experience", icon: IconBriefcase },
+  { label: "Skills", href: "/#skills", icon: IconCode },
+  { label: "Projects", href: "/#projects", icon: IconBook2 },
+  { label: "Contact", href: "/#contact", icon: IconAddressBook },
 ]
 
 export function SiteHeader() {
