@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { IconArrowLeft } from "@tabler/icons-react"
 import { Container } from "@/components/container"
+import { ProjectTypeLabel } from "@/components/project-type"
 import type {
   CaseStudyImage,
   ProjectCaseStudy as ProjectCaseStudyContent,
@@ -50,7 +51,12 @@ export function ProjectCaseStudy({
         <header className='mt-10 grid items-start gap-8 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_12rem] lg:items-center lg:gap-16'>
           <div className='max-w-4xl'>
             <p className='mb-4 text-xs font-semibold tracking-[0.14em] text-accent uppercase'>
-              {project.projectType} <span className='px-1 text-border'>/</span>{" "}
+              {project.projectType ? (
+                <ProjectTypeLabel type={project.projectType} />
+              ) : null}
+              {project.projectType && project.period ? (
+                <span className='px-1 text-border'> / </span>
+              ) : null}
               {project.period}
             </p>
             <h1 className='text-display font-semibold tracking-[-0.055em] text-balance'>
@@ -80,7 +86,7 @@ export function ProjectCaseStudy({
               alt={project.logoAlt}
               width={project.logoWidth}
               height={project.logoHeight}
-              className='h-full w-full object-contain'
+              className='bg-white rounded-3xl h-full w-full object-contain'
             />
           </div>
         </header>
