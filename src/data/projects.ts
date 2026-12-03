@@ -1,3 +1,5 @@
+export type ProjectType = "Personal project" | "University team project"
+
 export type Project = {
   slug: string
   title: string
@@ -14,7 +16,7 @@ export type Project = {
   documentationUrl?: string
   caseStudyUrl?: string
   period?: string
-  projectType?: string
+  projectType?: ProjectType
   features: string[]
   development: string[]
 }
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     logoHeight: 420,
     logoClassName: "h-14 w-14 shrink-0 object-cover object-left",
     technologies: ["React", "TypeScript", "RxJS", "Testing Library React"],
+    projectType: "Personal project",
     repositoryUrl: "https://github.com/darwinbecker/wordle",
     liveUrl: "https://darwinbecker.github.io/wordle/",
     documentationUrl: "/projects/wordle-project-documentation-de.pdf",
@@ -59,6 +62,7 @@ export const projects: Project[] = [
     logoHeight: 285,
     logoClassName: "h-14 w-14 shrink-0 object-contain",
     technologies: ["Vue 3", "TypeScript", "Pinia", "Jest", "Vite"],
+    projectType: "Personal project",
     repositoryUrl: "https://github.com/darwinbecker/blackjack",
     liveUrl: "https://darwinbecker.github.io/blackjack/",
     features: [
@@ -95,7 +99,7 @@ export const projects: Project[] = [
       "Docker",
     ],
     caseStudyUrl: "/projects/adybuddy/",
-    period: "Summer semester 2022 · Apr–Aug 2022",
+    period: "Apr–Aug 2022 · Summer semester 2022",
     projectType: "University team project",
     features: [
       "Weekly goals for nutrition, movement and learning",
@@ -130,7 +134,7 @@ export const projects: Project[] = [
       "PostgreSQL",
     ],
     caseStudyUrl: "/projects/valit/",
-    period: "Winter semester 2022/23 · Oct 2022–Feb 2023",
+    period: "Oct 2022–Feb 2023 · Winter semester 2022/23",
     projectType: "University team project",
     features: [
       "Live feedback and voting during lectures",

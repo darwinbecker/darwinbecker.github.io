@@ -3,11 +3,14 @@ import Link from "next/link"
 import {
   IconArrowUpRight,
   IconBook2,
+  IconCalendarEvent,
   IconCode,
   IconDeviceGamepad2,
   IconFileText,
 } from "@tabler/icons-react"
 import { TechnologyTag } from "@/components/technology-tag"
+import { ProjectTypeLabel } from "@/components/project-type"
+import type { ProjectType } from "@/data/projects"
 
 type ProjectCardProps = {
   title: string
@@ -23,7 +26,7 @@ type ProjectCardProps = {
   documentationUrl?: string
   caseStudyUrl?: string
   period?: string
-  projectType?: string
+  projectType?: ProjectType
   technologies: string[]
   features: string[]
   development: string[]
@@ -65,9 +68,19 @@ export function ProjectCard({
         <h3 className='text-xl font-semibold tracking-tight'>{title}</h3>
       </div>
       {projectType || period ? (
-        <p className='mt-3 text-xs font-medium tracking-wide text-accent'>
-          {[projectType, period].filter(Boolean).join(" · ")}
-        </p>
+        <>
+          <p className='mt-3 text-xs font-medium tracking-wide text-accent'>
+            {projectType ? <ProjectTypeLabel type={projectType} /> : null}
+          </p>
+          {period ? (
+            <p className='mt-1 text-xs font-medium tracking-wide text-accent'>
+              <span className='inline-flex items-center gap-1.5'>
+                <IconCalendarEvent aria-hidden='true' className='shrink-0' size={14} stroke={1.7} />
+                {period}
+              </span>
+            </p>
+          ) : null}
+        </>
       ) : null}
       <p className='mt-3 max-w-prose leading-7 text-muted'>{description}</p>
       {summary ? (

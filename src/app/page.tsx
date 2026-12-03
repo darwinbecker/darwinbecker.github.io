@@ -11,6 +11,7 @@ import { skillCategories } from "@/data/skills"
 import {
   IconAddressBook,
   IconArrowDown,
+  IconBook2,
   IconBrandGithub,
   IconBrandLinkedin,
   IconBrandXing,
@@ -32,7 +33,7 @@ export default function HomePage() {
             <div>
               <nav
                 aria-label='Social profiles'
-                className='mb-2 flex items-center gap-1'
+                className='mb-2 flex items-center gap-2'
               >
                 <a
                   aria-label='GitHub (opens in a new tab)'
@@ -201,7 +202,7 @@ export default function HomePage() {
               title='Projects'
               description='Independent projects and semester-long team prototypes, with their product thinking, development work and technologies.'
               icon={
-                <IconBriefcase aria-hidden='true' size={64} stroke={1.7} />
+                <IconBook2 aria-hidden='true' size={64} stroke={1.7} />
               }
             />
           </Reveal>
