@@ -161,6 +161,7 @@ export const projects: Project[] = [
     logoClassName: "h-14 w-14 shrink-0 rounded-xl object-contain",
     technologies: ["React Native", "Node.js", "MySQL", "Amazon S3"],
     caseStudyUrl: "/projects/digital-license/",
+    period: "Oct 2019–Feb 2020 · Winter semester 2019/20",
     projectType: "University team project",
     features: [
       "A single overview for driving, boating and pilot licenses",
