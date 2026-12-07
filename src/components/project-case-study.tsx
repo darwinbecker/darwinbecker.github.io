@@ -104,15 +104,17 @@ export function ProjectCaseStudy({
           </figcaption>
         </figure>
 
-        <dl className='mt-8 grid gap-5 border-y border-border py-6 sm:grid-cols-3 sm:gap-8'>
-          <div>
-            <dt className='text-xs font-semibold tracking-[0.12em] text-accent uppercase'>
-              Semester
-            </dt>
-            <dd className='mt-2 text-sm leading-6 text-muted'>
-              {project.period}
-            </dd>
-          </div>
+        <dl className={`mt-8 grid gap-5 border-y border-border py-6 sm:gap-8 ${project.period ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+          {project.period ? (
+            <div>
+              <dt className='text-xs font-semibold tracking-[0.12em] text-accent uppercase'>
+                Semester
+              </dt>
+              <dd className='mt-2 text-sm leading-6 text-muted'>
+                {project.period}
+              </dd>
+            </div>
+          ) : null}
           <div>
             <dt className='text-xs font-semibold tracking-[0.12em] text-accent uppercase'>
               Team

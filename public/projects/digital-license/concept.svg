@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" fill="none">
+  <rect width="1440" height="720" rx="24" fill="#1C2422"/>
+  <circle cx="720" cy="320" r="260" fill="#24332D"/>
+  <path d="M334 333h174M932 333h174" stroke="#90BDA1" stroke-width="3" stroke-dasharray="8 12"/>
+  <path d="m490 323 18 10-18 10M1088 323l18 10-18 10" stroke="#A8D9B6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="230" width="218" height="206" rx="24" fill="#263832" stroke="#557464" stroke-width="2"/>
+  <circle cx="225" cy="295" r="23" stroke="#A8D9B6" stroke-width="4"/>
+  <path d="M181 371c5-28 22-41 44-41s39 13 44 41" stroke="#A8D9B6" stroke-width="4" stroke-linecap="round"/>
+  <rect x="508" y="173" width="424" height="320" rx="26" fill="#DCEDE1"/>
+  <rect x="538" y="204" width="80" height="80" rx="14" fill="#BCD9C4"/>
+  <circle cx="578" cy="232" r="11" stroke="#365A46" stroke-width="3"/>
+  <path d="M558 267c2-13 9-19 20-19s18 6 20 19" stroke="#365A46" stroke-width="3" stroke-linecap="round"/>
+  <path d="M642 222h174M642 246h120M538 321h185M538 345h145M538 369h160" stroke="#86AD92" stroke-width="8" stroke-linecap="round"/>
+  <rect x="790" y="340" width="108" height="108" rx="10" fill="#F4FAF5"/>
+  <path d="M807 357h25v25h-25zM855 357h25v25h-25zM807 405h25v25h-25zM855 405h9v9h-9zM873 405h7v25h-7zM855 423h9v7h-9z" fill="#365A46"/>
+  <rect x="1106" y="230" width="218" height="206" rx="24" fill="#263832" stroke="#557464" stroke-width="2"/>
+  <path d="M1180 282h32v32h-32zM1218 282h32v32h-32zM1180 320h32v32h-32zM1218 320h12v12h-12zM1238 320h12v32h-12zM1218 340h12v12h-12z" stroke="#A8D9B6" stroke-width="3" stroke-linejoin="round"/>
+  <text x="225" y="537" text-anchor="middle" fill="#DCEDE1" font-family="Arial, sans-serif" font-size="23" font-weight="600">LICENSE HOLDER</text>
+  <text x="720" y="537" text-anchor="middle" fill="#DCEDE1" font-family="Arial, sans-serif" font-size="23" font-weight="600">DIGITAL LICENSE</text>
+  <text x="1215" y="537" text-anchor="middle" fill="#DCEDE1" font-family="Arial, sans-serif" font-size="23" font-weight="600">VERIFIER</text>
+  <text x="720" y="612" text-anchor="middle" fill="#A8C2AF" font-family="Arial, sans-serif" font-size="20">A conceptual verification flow</text>
+</svg>

@@ -41,5 +41,5 @@ docs/             Project plan and design system
 .github/          GitHub Actions workflows
 ```
 
-The AdyBuddy and Valit case studies are available at `/projects/adybuddy/` and
-`/projects/valit/`.
+The AdyBuddy, Valit and Digital License case studies are available at
+`/projects/adybuddy/`, `/projects/valit/` and `/projects/digital-license/`.

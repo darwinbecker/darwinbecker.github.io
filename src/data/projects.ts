@@ -148,6 +148,32 @@ export const projects: Project[] = [
       "Helped deploy the frontend and collaborated through code reviews and pair programming.",
     ],
   },
+  {
+    slug: "digital-license",
+    title: "Digital License",
+    description: "A digital license management prototype in cooperation with BearingPoint",
+    summary:
+      "A mobile app concept for bringing different licenses together and making them easier to present and verify.",
+    logo: "/projects/digital-license/icon.svg",
+    logoAlt: "Digital License illustration",
+    logoWidth: 112,
+    logoHeight: 112,
+    logoClassName: "h-14 w-14 shrink-0 rounded-xl object-contain",
+    technologies: ["React Native", "Node.js", "MySQL", "Amazon S3"],
+    caseStudyUrl: "/projects/digital-license/",
+    period: "Oct 2019–Feb 2020 · Winter semester 2019/20",
+    projectType: "University team project",
+    features: [
+      "A single overview for driving, boating and pilot licenses",
+      "License details and QR codes for verification",
+      "A proposed connection to centrally managed license data",
+    ],
+    development: [
+      "Worked as part of the three-person backend team in a seven-student project.",
+      "Collaborated with BearingPoint through weekly client meetings.",
+      "After the project, BearingPoint asked me to join them as a working student.",
+    ],
+  },
 ]
 
 export function getProjectBySlug(slug: string): Project {

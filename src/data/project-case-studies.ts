@@ -21,7 +21,7 @@ export type ProjectCaseStudy = {
 }
 
 export const projectCaseStudies: Record<
-  "adybuddy" | "valit",
+  "adybuddy" | "valit" | "digital-license",
   ProjectCaseStudy
 > = {
   adybuddy: {
@@ -308,6 +308,84 @@ export const projectCaseStudies: Record<
         title: "Ideas beyond the prototype",
         paragraphs: [
           "Further concepts included a questionnaire editor for lecturers, more flexible evaluation schedules, interactive live questions with voting, incentives for student participation, a profanity filter for free-text feedback and clustering to help lecturers find recurring topics in written responses.",
+        ],
+      },
+    ],
+  },
+  "digital-license": {
+    team: "Seven students: four frontend and three backend team members",
+    contribution: "Backend team member",
+    heroImage: {
+      src: "/projects/digital-license/concept.svg",
+      alt: "Conceptual diagram connecting a license holder, a digital license and a verifier",
+      caption: "A conceptual illustration of the proposed verification flow, not a product screenshot.",
+      width: 1440,
+      height: 720,
+    },
+    sections: [
+      {
+        title: "The idea",
+        paragraphs: [
+          "Digital License was a university project developed in cooperation with BearingPoint. The concept explored how a mobile application could bring different types of licenses, including driving, boating and pilot licenses, into one place.",
+          "The proposed experience would let a license holder view their documents and present a QR code to a verifier. The concept also envisioned regularly synchronizing local license data with centrally maintained records.",
+        ],
+      },
+      {
+        title: "Designing the flow",
+        paragraphs: [
+          "The team documented use cases for license holders and verifiers, from signing in and browsing licenses to viewing details and scanning a QR code. The concept included a connection to an authority-managed database to check license information and validity.",
+          "Other proposed features included notifications for changes such as an upcoming expiration, account settings and a support area. These describe the project concept rather than a verified list of completed features.",
+          "The original concept document also included mockups of the proposed mobile screens.",
+        ],
+        images: [
+          {
+            src: "/projects/digital-license/access-and-overview.png",
+            alt: "Mockups of the sign-in screen and license overview",
+            caption: "Concept mockups for sign-in and the license overview.",
+            width: 552,
+            height: 564,
+          },
+          {
+            src: "/projects/digital-license/license-details.png",
+            alt: "Mockups of a license, its QR code and front and back details",
+            caption: "A license detail view with a QR code and document details.",
+            width: 846,
+            height: 564,
+          },
+          {
+            src: "/projects/digital-license/verification.png",
+            alt: "Mockups of a QR scanner and valid and invalid license results",
+            caption: "The proposed verification flow and its possible results.",
+            width: 840,
+            height: 562,
+          },
+          {
+            src: "/projects/digital-license/settings-and-support.png",
+            alt: "Mockups of account settings, frequently asked questions and a contact form",
+            caption: "Concepts for settings, help and support.",
+            width: 846,
+            height: 566,
+          },
+        ],
+      },
+      {
+        title: "Team and technology",
+        paragraphs: [
+          "I was part of the three-person backend team within a group of seven students from HTW Berlin. The team combined weekly sprint planning and retrospectives with weekly meetings with BearingPoint, using Trello to organize work and Slack for communication.",
+          "The proposed client-server stack used React Native for the mobile frontend, Node.js for the backend, MySQL for relational data and Amazon S3 for storage. The concept also outlined plans for frontend unit tests and automated API tests.",
+        ],
+      },
+      {
+        title: "Learning through the challenge",
+        paragraphs: [
+          "This was my first larger university project during my bachelor’s degree. We were still learning to code, so developing a working prototype while also creating a concept and documentation was a significant challenge.",
+          "The mobile app brought another learning curve: the team had to figure out how to build it and make it work across multiple test devices. The project pushed us to learn new skills while applying them to a shared goal.",
+        ],
+      },
+      {
+        title: "Beyond the project",
+        paragraphs: [
+          "After the project, BearingPoint asked me to join them as a working student.",
         ],
       },
     ],
