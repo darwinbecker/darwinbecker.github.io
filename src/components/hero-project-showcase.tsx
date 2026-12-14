@@ -135,6 +135,7 @@ function ProjectWindow({
               height={1080}
               src='/projects/blackjack-table.png'
               width={1080}
+              loading="eager"
             />
           </div>
         )}

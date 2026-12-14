@@ -37,7 +37,7 @@ export default function HomePage() {
               >
                 <a
                   aria-label='GitHub (opens in a new tab)'
-                  className='inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground'
+                  className='border-accent/25 inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground hover:border'
                   href='https://github.com/darwinbecker'
                   rel='noreferrer'
                   target='_blank'
@@ -46,7 +46,7 @@ export default function HomePage() {
                 </a>
                 <a
                   aria-label='LinkedIn (opens in a new tab)'
-                  className='inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground'
+                  className='border-accent/25 inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground hover:border'
                   href='https://www.linkedin.com/in/darwin-becker-43515a19a/'
                   rel='noreferrer'
                   target='_blank'
@@ -59,7 +59,7 @@ export default function HomePage() {
                 </a>
                 <a
                   aria-label='Xing (opens in a new tab)'
-                  className='inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground'
+                  className='border-accent/25 inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground hover:border'
                   href='https://www.xing.com/profile/Darwin_Becker'
                   rel='noreferrer'
                   target='_blank'
