@@ -4,13 +4,14 @@ import Image from "next/image"
 import {
   AnimatePresence,
   motion,
+  useIsPresent,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion"
 import { IconArrowUpRight } from "@tabler/icons-react"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { Project } from "@/data/projects"
 
 type ProjectPreview = Pick<
@@ -32,6 +33,8 @@ type HeroProjectShowcaseProps = {
 type ProjectWindowProps = {
   project: ProjectPreview
   reducedMotion: boolean
+  selected: boolean
+  onSelect?: () => void
 }
 
 const wordleFeedback = [
@@ -42,19 +45,19 @@ const wordleFeedback = [
   "bg-[#777a7b]",
 ]
 
-function ProjectWindow({ project, reducedMotion }: ProjectWindowProps) {
+function ProjectWindow({
+  project,
+  reducedMotion,
+  selected,
+  onSelect,
+}: ProjectWindowProps) {
   const wordle = project.slug === "wordle"
+  const isPresent = useIsPresent()
+  const className =
+    "group block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#202327] text-left shadow-[0_24px_70px_rgba(0,0,0,0.42)] transition-colors hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
 
-  return (
-    <motion.a
-      aria-label={`Open ${project.title} project in a new tab`}
-      className='group block overflow-hidden rounded-2xl border border-white/10 bg-[#202327] shadow-[0_24px_70px_rgba(0,0,0,0.42)] transition-colors hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4'
-      href={project.liveUrl}
-      rel='noreferrer'
-      target='_blank'
-      whileHover={reducedMotion ? undefined : { y: -7, scale: 1.02 }}
-      transition={{ type: "spring", stiffness: 260, damping: 22 }}
-    >
+  const content = (
+    <>
       <div className='flex h-9 items-center gap-2 border-b border-white/10 px-3'>
         <div aria-hidden='true' className='flex gap-1'>
           <span className='h-1.5 w-1.5 rounded-full bg-[#dd7772]' />
@@ -148,12 +151,43 @@ function ProjectWindow({ project, reducedMotion }: ProjectWindowProps) {
             ))}
           </div>
           <span className='inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent'>
-            Play
+            {selected ? "Play" : "Select"}
             <IconArrowUpRight aria-hidden='true' size={14} stroke={1.7} />
           </span>
         </div>
       </div>
+    </>
+  )
+
+  const animation = {
+    whileHover: reducedMotion ? undefined : { y: -7, scale: 1.02 },
+    transition: { type: "spring" as const, stiffness: 260, damping: 22 },
+  }
+
+  return selected ? (
+    <motion.a
+      {...animation}
+      aria-label={`Open ${project.title} project in a new tab`}
+      className={className}
+      data-hero-project-link
+      href={project.liveUrl}
+      inert={!isPresent}
+      rel='noreferrer'
+      target='_blank'
+    >
+      {content}
     </motion.a>
+  ) : (
+    <motion.button
+      {...animation}
+      aria-label={`Select ${project.title} project`}
+      className={`${className} cursor-pointer`}
+      inert={!isPresent}
+      onClick={onSelect}
+      type='button'
+    >
+      {content}
+    </motion.button>
   )
 }
 
@@ -162,7 +196,16 @@ export function HeroProjectShowcase({
   blackjack,
 }: HeroProjectShowcaseProps) {
   const showcaseRef = useRef<HTMLDivElement>(null)
+  const focusSelectedCard = useRef(false)
   const [activeSlug, setActiveSlug] = useState<"wordle" | "blackjack">("wordle")
+  useEffect(() => {
+    if (focusSelectedCard.current) {
+      showcaseRef.current
+        ?.querySelector<HTMLAnchorElement>("[data-hero-project-link]:not([inert])")
+        ?.focus({ preventScroll: true })
+    }
+  }, [activeSlug])
+
   const shouldReduceMotion = useReducedMotion() ?? false
   const { scrollYProgress } = useScroll({
     target: showcaseRef,
@@ -204,19 +247,37 @@ export function HeroProjectShowcase({
             <button
               aria-controls='hero-project-preview'
               aria-pressed={isActive}
-              className={`min-h-9 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-offset-2 ${
+              className={`inline-flex min-h-9 items-center gap-2 rounded-full px-4 cursor-pointer text-sm font-semibold transition-colors focus-visible:outline-offset-2 ${
                 isActive
                   ? "bg-accent text-[#131915]"
                   : "text-muted hover:text-foreground"
               }`}
               key={project.slug}
-              onClick={() =>
+              onClick={() => {
+                focusSelectedCard.current = false
                 setActiveSlug(
                   project.slug === "wordle" ? "wordle" : "blackjack",
                 )
-              }
+              }}
               type='button'
             >
+              <div className={`p-1 ${
+                isActive
+                  ? "rounded-lg bg-surface"
+                  : ""
+              }`}>
+                <Image
+                  alt={`${project.title} logo`}
+                  className={`h-5 w-5 shrink-0 rounded ${
+                    project.slug === "wordle"
+                    ? "object-cover object-left"
+                    : "object-contain"
+                    }`}
+                    height={20}
+                    src={project.logo}
+                    width={20}
+                    />
+              </div>
               {project.title}
             </button>
           )
@@ -227,7 +288,18 @@ export function HeroProjectShowcase({
         className='relative min-h-[27rem] sm:aspect-square sm:min-h-0'
         id='hero-project-preview'
       >
-        <AnimatePresence initial={false} mode='sync'>
+        <AnimatePresence
+          initial={false}
+          mode='sync'
+          onExitComplete={() => {
+            if (focusSelectedCard.current && document.activeElement === document.body) {
+              showcaseRef.current
+                ?.querySelector<HTMLAnchorElement>("[data-hero-project-link]:not([inert])")
+                ?.focus({ preventScroll: true })
+            }
+            focusSelectedCard.current = false
+          }}
+        >
           <motion.div
             animate={{ opacity: 0.82, scale: 0.88, x: 0 }}
             className='absolute right-0 top-[3%] z-0 w-[74%] scale-95 sm:scale-100'
@@ -247,8 +319,13 @@ export function HeroProjectShowcase({
             }}
           >
             <ProjectWindow
+              onSelect={() => {
+                focusSelectedCard.current = true
+                setActiveSlug(activeSlug === "wordle" ? "blackjack" : "wordle")
+              }}
               project={backgroundProject}
               reducedMotion={shouldReduceMotion}
+              selected={false}
             />
           </motion.div>
 
@@ -273,6 +350,7 @@ export function HeroProjectShowcase({
             <ProjectWindow
               project={activeProject}
               reducedMotion={shouldReduceMotion}
+              selected
             />
           </motion.div>
         </AnimatePresence>
